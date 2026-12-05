@@ -268,6 +268,8 @@
                 </p>
             </div>
 
+            <p class="mb-5 text-center"><a href="#opciones-de-pago" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-brand-blue shadow-md hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Ver financiación y pago a plazos</a></p>
+
             <!-- BUSCADOR INTERACTIVO -->
             <div id="buscador" class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-brand-yellow/60 text-slate-800 relative">
                 <!-- PESTAÑAS TIPO VUELO -->
@@ -396,6 +398,45 @@
                         </button>
                     </div>
                 </form>
+
+
+                <section id="opciones-de-pago" aria-labelledby="pagos-titulo" class="mt-7 scroll-mt-24 rounded-2xl border border-slate-200 bg-white/95 p-5 sm:p-6">
+                    <h2 id="pagos-titulo" class="text-xl sm:text-2xl font-black text-brand-blue">Opciones de financiación y pago a plazos</h2>
+                    <p class="mt-2 text-sm text-slate-700">Cotiza tu vuelo en pesos colombianos (COP) y consulta la opción de pago que mejor se adapte a tu viaje.</p>
+                    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
+                            <div>
+                                <h3 class="text-base font-black text-brand-blue">Financiación</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-slate-700">Pregunta por las opciones de financiación disponibles para tu vuelo.</p>
+                            </div>
+                            <a class="mt-4 inline-flex justify-center rounded-xl bg-emerald-700 px-4 py-3 text-center text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" href="https://wa.me/573015853021?text=Hola%20Iberomundo%20Viajes%20Colombia.%20Vengo%20de%20la%20web%20de%20Colombia.%20Quiero%20consultar%20las%20opciones%20de%20financiaci%C3%B3n%20en%20pesos%20colombianos%20para%20mi%20vuelo.%20Mi%20ruta%20y%20fecha%20de%20salida%20son%3A%20">Consultar financiación</a>
+                        </article>
+                        <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
+                            <div>
+                                <h3 class="text-base font-black text-brand-blue">Plan de pago a plazos</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-slate-700">Consulta las opciones de pago a plazos para tu ruta y fechas de viaje.</p>
+                            </div>
+                            <a class="mt-4 inline-flex justify-center rounded-xl bg-emerald-700 px-4 py-3 text-center text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" href="https://wa.me/573015853021?text=Hola%20Iberomundo%20Viajes%20Colombia.%20Vengo%20de%20la%20web%20de%20Colombia.%20Quiero%20consultar%20el%20plan%20de%20pago%20a%20plazos%20en%20pesos%20colombianos%20para%20mi%20vuelo.%20Mi%20ruta%20y%20fecha%20de%20salida%20son%3A%20">Consultar pago a plazos</a>
+                        </article>
+                    </div>
+                    <details id="simulador-pagos" class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                        <summary class="cursor-pointer text-base font-black text-brand-blue">Simular mis pagos a plazos</summary>
+                        <p id="simulador-nota" class="mt-2 text-sm text-slate-700">Reparto orientativo del saldo en pesos colombianos. No calcula intereses ni comisiones y no es una cotización ni una aprobación. Confirma los importes y plazos con la agencia.</p>
+                        <form id="simulador-pagos-form" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3" aria-describedby="simulador-nota">
+                            <label class="flex flex-col gap-1 text-sm font-bold text-slate-800" for="simulador-total">Precio del vuelo (COP)
+                                <input id="simulador-total" type="number" inputmode="numeric" min="1" step="1" required placeholder="2500000" class="w-full rounded-lg border border-slate-300 bg-white p-2 text-slate-900">
+                            </label>
+                            <label class="flex flex-col gap-1 text-sm font-bold text-slate-800" for="simulador-inicial">Pago inicial (COP)
+                                <input id="simulador-inicial" type="number" inputmode="numeric" min="0" step="1" required placeholder="500000" class="w-full rounded-lg border border-slate-300 bg-white p-2 text-slate-900">
+                            </label>
+                            <label class="flex flex-col gap-1 text-sm font-bold text-slate-800" for="simulador-abonos">Número de abonos
+                                <input id="simulador-abonos" type="number" inputmode="numeric" min="1" step="1" required placeholder="4" class="w-full rounded-lg border border-slate-300 bg-white p-2 text-slate-900">
+                            </label>
+                            <button type="submit" class="rounded-xl bg-brand-blue px-4 py-3 text-sm font-bold text-white md:col-span-3">Calcular reparto</button>
+                            <p id="simulador-resultado" role="status" aria-live="polite" class="text-sm font-bold text-slate-800 md:col-span-3"></p>
+                        </form>
+                    </details>
+                </section>
 
                 <!-- GARANTÍAS DE BÚSQUEDA -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-200 text-center text-xs font-bold text-slate-700">
@@ -1017,6 +1058,36 @@
                 icon.classList.add('rotate-180');
             }
         }
+    </script>
+
+    <script>
+    (() => {
+        'use strict';
+        const form = document.getElementById('simulador-pagos-form');
+        const result = document.getElementById('simulador-resultado');
+        const el = (id) => document.getElementById('simulador-' + id);
+        const cop = (n) => 'COP ' + new Intl.NumberFormat('es-CO', {
+            maximumFractionDigits: 0, useGrouping: 'always'
+        }).format(n);
+        function repartir(total, inicial, abonos) {
+            if (![total,inicial,abonos].every(Number.isSafeInteger) || total < 1 || inicial < 0 || abonos < 1) {
+                return 'Introduce un precio, un pago inicial y un número de abonos válidos en pesos enteros.';
+            }
+            if (inicial > total) return 'El pago inicial no puede superar el precio total.';
+            const saldo = total - inicial;
+            if (saldo === 0) return 'No queda saldo pendiente después del pago inicial.';
+            if (abonos > saldo) return 'Reduce el número de abonos para que cada uno sea de al menos un peso.';
+            const base = Math.floor(saldo / abonos);
+            const resto = saldo % abonos;
+            const pagos = (n,valor) => n === 1 ? '1 abono de ' + cop(valor) : n + ' abonos de ' + cop(valor);
+            return 'Saldo: ' + cop(saldo) + '. Reparto orientativo: ' +
+                (resto ? pagos(resto,base+1) + ' y ' + pagos(abonos-resto,base) : pagos(abonos,base)) + '.';
+        }
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            result.textContent = repartir(el('total').valueAsNumber, el('inicial').valueAsNumber, el('abonos').valueAsNumber);
+        });
+    })();
     </script>
 </body>
 </html>
