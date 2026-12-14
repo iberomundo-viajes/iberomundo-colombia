@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vuelos de Colombia a España a plazos con maleta | Iberomundo Viajes Colombia</title>
-    <meta name="description" content="Vuelos de Colombia a España a plazos con maleta: Bogotá, Medellín, Cali y Pereira a Madrid y Barcelona. Agencia colombiana con RNT vigente (306137), atención personal por WhatsApp +57 3015853021. Financiación sujeta a aprobación.">
+    <title>Vuelos desde Colombia a plazos | Iberomundo Viajes</title>
+    <meta name="description" content="Cotiza vuelos desde Colombia en pesos: precio final, equipaje y opciones de pago a plazos. Atención por WhatsApp de 8 a. m. a 9 p. m. RNT 306137.">
     
     <link rel="preconnect" href="https://cdn.tailwindcss.com"><link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://images.unsplash.com"><link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1583531352515-8884af319dc1?q=70&w=1600&auto=format&fit=crop"><!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -131,8 +131,8 @@
     </style>
     <link rel="canonical" href="https://www.iberomundoviajescolombia.com/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Vuelos de Colombia a España a plazos con maleta | Iberomundo Viajes Colombia">
-    <meta property="og:description" content="Vuelos de Colombia a España a plazos con maleta: Bogotá, Medellín, Cali y Pereira a Madrid y Barcelona. RNT vigente, atención personal por WhatsApp +57 3015853021. Financiación sujeta a aprobación.">
+    <meta property="og:title" content="Vuelos desde Colombia a plazos | Iberomundo Viajes">
+    <meta property="og:description" content="Cotiza vuelos desde Colombia en pesos: precio final, equipaje y opciones de pago a plazos. Atención por WhatsApp de 8 a. m. a 9 p. m. RNT 306137.">
     <meta property="og:url" content="https://www.iberomundoviajescolombia.com/">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.iberomundoviajescolombia.com/#agencia", "name": "Iberomundo Viajes Colombia", "url": "https://www.iberomundoviajescolombia.com/", "telephone": "+573015853021"}, {"@type": "WebSite", "@id": "https://www.iberomundoviajescolombia.com/#web", "name": "Iberomundo Viajes Colombia", "url": "https://www.iberomundoviajescolombia.com/", "publisher": {"@id": "https://www.iberomundoviajescolombia.com/#agencia"}, "inLanguage": "es-CO"}]}</script>
     <meta property="og:locale" content="es_CO">
@@ -394,7 +394,7 @@
                         </div>
                     </div>
 
-                    <p class="text-sm text-slate-600">El formulario prepara tu mensaje. Revísalo y pulsa Enviar en WhatsApp para pedir tu cotización en pesos colombianos. <a class="font-semibold underline" href="https://wa.me/573015853021?text=Hola%2C%20quiero%20cotizar%20un%20vuelo%20desde%20Colombia.">También puedes escribirnos sin llenar el formulario</a>.</p>
+                    <p class="text-sm text-slate-600">Te confirmamos por WhatsApp el precio final en COP, qué equipaje incluye y si el vuelo es directo o con escala. El formulario solo prepara tu mensaje: revísalo y pulsa Enviar en WhatsApp. <a class="font-semibold underline" href="https://wa.me/573015853021?text=Hola%2C%20quiero%20cotizar%20un%20vuelo%20desde%20Colombia.">También puedes escribirnos sin llenar el formulario</a>.</p>
                     <!-- BOTÓN PRINCIPAL DE BÚSQUEDA -->
                     <div class="pt-2">
                         <button type="submit" class="tactile-btn w-full bg-gradient-to-r from-brand-yellow via-amber-400 to-brand-gold hover:from-amber-400 hover:to-amber-500 text-brand-navy font-black text-base sm:text-lg py-4 px-8 rounded-2xl shadow-xl shadow-amber-500/30 hover:shadow-amber-500/50 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-3 border-2 border-white cursor-pointer">
@@ -887,7 +887,7 @@
                         <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-brand-yellow/30">
                             <i class="fa-solid fa-suitcase-rolling text-emerald-400 text-2xl mb-2"></i>
                             <h4 class="font-bold text-white text-sm">Equipaje Claro desde el Inicio</h4>
-                            <p class="text-xs text-slate-200">Sin sorpresas en el aeropuerto con tus maletas de 23 kg.</p>
+                            <p class="text-xs text-slate-200">Antes de reservar, te indicamos qué equipaje incluye tu tarifa y cuánto cuesta añadir una maleta.</p>
                         </div>
                     </div>
                 </div>
@@ -1038,6 +1038,41 @@
     <script>
         // NÚMERO OFICIAL WHATSAPP COLOMBIA (+57 301 5853021)
         const WHATSAPP_NUMBER = "573015853021";
+        function colombiaQuotationChannel(href, referrer) {
+            const source = (new URL(href).searchParams.get('utm_source') || '').trim().toLowerCase();
+            if (source === 'tiktok') return 'TikTok';
+            if (source === 'bing') return 'Bing';
+            try {
+                const hostname = new URL(referrer).hostname.toLowerCase();
+                if (hostname === 'tiktok.com' || hostname.endsWith('.tiktok.com')) return 'TikTok';
+                if (hostname === 'bing.com' || hostname.endsWith('.bing.com')) return 'Bing';
+            } catch (_) {}
+            return '';
+        }
+        function colombiaQuotationSourceLine() {
+            const newChannel = colombiaQuotationChannel(window.location.href, document.referrer);
+            let channel = newChannel;
+            try {
+                if (newChannel) window.sessionStorage.setItem('iberomundo-co-cotizacion-origen', newChannel);
+                else channel = window.sessionStorage.getItem('iberomundo-co-cotizacion-origen') || '';
+            } catch (_) {}
+            return channel === 'TikTok' || channel === 'Bing'
+                ? 'Llegué a la web de Colombia desde ' + channel + '.'
+                : 'Vengo de la web de Colombia.';
+        }
+        // Keep the destination and current message; add only the recognized arrival channel.
+        document.querySelectorAll('a[href^="https://wa.me/573015853021?"]').forEach(function (link) {
+            const sourceLine = colombiaQuotationSourceLine();
+            if (sourceLine === 'Vengo de la web de Colombia.') return;
+            const url = new URL(link.href);
+            const message = url.searchParams.get('text');
+            if (!message) return;
+            const generic = 'Vengo de la web de Colombia.';
+            url.searchParams.set('text', message.includes(generic)
+                ? message.replace(generic, sourceLine)
+                : message.trimEnd() + '\n\n' + sourceLine);
+            link.href = url.href;
+        });
 
         function toggleTripType(type) {
             const container = document.getElementById('returnDateContainer');
@@ -1075,7 +1110,7 @@
 
             const text = `Hola Iberomundo Viajes Colombia 🇨🇴, quiero cotizar un vuelo con un agente especializado:\n\n✈️ Origen: ${origin}\n🛬 Destino: ${destination}\n📅 Salida: ${departDate}\n📅 Regreso: ${returnDate}\n👥 Pasajeros: ${passengers}\n🧳 Preferencia: ${travelPref}`;
 
-            window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text + '\n\nVengo de la web de Colombia.')}`);
+            window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text + '\n\n' + colombiaQuotationSourceLine())}`);
         }
 
         function toggleFaq(index) {
