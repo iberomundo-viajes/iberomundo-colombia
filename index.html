@@ -185,7 +185,7 @@
                     <span>🇺🇸 Desde Colombia a <strong class="text-brand-yellow font-black">Miami, Orlando y Nueva York</strong>: consulta rutas y escalas según tu ciudad de salida</span>
                     <span>🏖️ Joyas de Colombia: <strong class="text-brand-yellow font-black">Cartagena, San Andrés, Santa Marta y Eje Cafetero</strong></span>
                     <span>🇪🇺 Circuitos por Europa: <strong class="text-brand-yellow font-black">España, Francia e Italia</strong> con asesoría completa</span>
-                    <span>🌴 Caribe Internacional: <strong class="text-brand-yellow font-black">Cancún y Punta Cana</strong> al mejor precio garantizado</span>
+                    <span>🌴 Caribe Internacional: <strong class="text-brand-yellow font-black">Cancún y Punta Cana</strong> · cotiza según tus fechas</span>
                 </div>
             </div>
             <a href="https://wa.me/573015853021?text=Hola%20Iberomundo%20Viajes%20Colombia%2C%20quiero%20consultar%20las%20ofertas%20en%20vivo%20de%20vuelos.%20Vengo%20de%20la%20web%20de%20Colombia." class="tactile-btn hidden md:flex items-center space-x-1.5 shrink-0 bg-brand-yellow hover:bg-amber-400 text-brand-navy px-3 py-1 rounded-lg text-xs font-black transition shadow-sm ml-3 cursor-pointer">
@@ -291,6 +291,7 @@
                 </div>
 
                 <form id="flightSearchForm" onsubmit="handleFlightSearch(event)" class="space-y-5">
+                    <p id="flightSearchError" role="alert" class="text-sm font-semibold text-red-700" hidden></p>
                     <!-- ORIGEN Y DESTINO -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div class="relative">
@@ -394,12 +395,12 @@
                         </div>
                     </div>
 
-                    <p class="text-sm text-slate-600">El formulario abre WhatsApp con tus datos de viaje. Revisa el mensaje y pulsa Enviar para recibir una cotización en pesos colombianos.</p>
+                    <p class="text-sm text-slate-600">El formulario prepara tu mensaje. Revísalo y pulsa Enviar en WhatsApp para pedir tu cotización en pesos colombianos. <a class="font-semibold underline" href="https://wa.me/573015853021?text=Hola%2C%20quiero%20cotizar%20un%20vuelo%20desde%20Colombia.">También puedes escribirnos sin llenar el formulario</a>.</p>
                     <!-- BOTÓN PRINCIPAL DE BÚSQUEDA -->
                     <div class="pt-2">
                         <button type="submit" class="tactile-btn w-full bg-gradient-to-r from-brand-yellow via-amber-400 to-brand-gold hover:from-amber-400 hover:to-amber-500 text-brand-navy font-black text-base sm:text-lg py-4 px-8 rounded-2xl shadow-xl shadow-amber-500/30 hover:shadow-amber-500/50 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-3 border-2 border-white cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-2xl text-brand-red"></i>
-                            <span>ENVIAR MI COTIZACIÓN POR WHATSAPP</span>
+                            <span>ABRIR WHATSAPP PARA COTIZAR</span>
                         </button>
                     </div>
                 </form>
@@ -503,26 +504,26 @@
                         <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?q=80&w=800&auto=format&fit=crop" alt="Madrid y Barcelona España" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
                         <span class="absolute top-4 left-4 bg-brand-red text-white font-black text-xs px-3 py-1.5 rounded-full shadow-md">
-                            🔥 RUTA #1 MÁS VENDIDA
+                            ✈️ RUTA DESTACADA
                         </span>
                         <span class="absolute top-4 right-4 bg-white/95 text-slate-900 font-black text-xs px-3 py-1.5 rounded-full backdrop-blur-md shadow">
                             🇪🇸 España
                         </span>
                         <div class="absolute bottom-4 left-4 text-white">
                             <h3 class="text-2xl font-black">Madrid y Barcelona</h3>
-                            <p class="text-xs text-amber-300 font-semibold">Vuelos directos desde Bogotá, Medellín y Cali</p>
+                            <p class="text-xs text-amber-300 font-semibold">Salidas desde Bogotá, Medellín y Cali; escalas según el itinerario</p>
                         </div>
                     </div>
                     <div class="p-6">
                         <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-                            Viaja a España por turismo, visita familiar o estudios con asesoría completa de requisitos y maleta de 23 kg incluida.
+                            Viaja a España por turismo, visita familiar o estudios con asesoría sobre requisitos y opciones de equipaje.
                         </p>
                         <div class="flex items-center justify-between mb-5 bg-amber-50 p-3 rounded-2xl border border-amber-200/70">
                             <span class="text-xs font-extrabold text-brand-blue">
-                                <i class="fa-solid fa-suitcase text-brand-red mr-1"></i> Equipaje Bodega + Mano
+                                <i class="fa-solid fa-suitcase text-brand-red mr-1"></i> Equipaje según tarifa
                             </span>
                             <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">
-                                Salidas Diarias
+                                Consulta disponibilidad
                             </span>
                         </div>
                         <a href="https://wa.me/573015853021?text=Hola%20Iberomundo%20Viajes%20Colombia%2C%20quiero%20cotizar%20un%20vuelo%20a%20Espa%C3%B1a%20%28Madrid%20%2F%20Barcelona%29%20con%20un%20agente%20especializado.%20Vengo%20de%20la%20web%20de%20Colombia." 
@@ -618,7 +619,7 @@
                         </p>
                         <div class="flex items-center justify-between mb-5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
                             <span class="text-xs font-extrabold text-brand-blue">
-                                <i class="fa-solid fa-passport text-brand-red mr-1"></i> Sin Visa para Colombianos
+                                <i class="fa-solid fa-passport text-brand-red mr-1"></i> Consulta requisitos de entrada
                             </span>
                             <span class="text-xs font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
                                 Todo Asesorado
@@ -673,7 +674,7 @@
                         </span>
                         <div class="absolute bottom-4 left-4 text-white">
                             <h3 class="text-2xl font-black">Punta Cana</h3>
-                            <p class="text-xs text-amber-300 font-semibold">El paraíso del Caribe sin visa</p>
+                            <p class="text-xs text-amber-300 font-semibold">Consulta los requisitos de tu viaje</p>
                         </div>
                     </div>
                     <div class="p-6">
@@ -682,7 +683,7 @@
                         </p>
                         <div class="flex items-center justify-between mb-5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
                             <span class="text-xs font-extrabold text-brand-blue">
-                                <i class="fa-solid fa-sun text-brand-gold mr-1"></i> Solo Pasaporte Vigente
+                                <i class="fa-solid fa-sun text-brand-gold mr-1"></i> Requisitos según el viajero
                             </span>
                             <span class="text-xs font-black text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">
                                 Caribe Total
@@ -1021,6 +1022,7 @@
                 </a>
                 <p class="text-xs text-slate-300 font-medium mt-1.5">Web: www.iberomundoviajescolombia.com</p>
                 <p class="text-xs text-slate-300 mt-2">Atención exclusivamente online.</p>
+                <p class="text-xs text-slate-300 mt-2"><a class="font-semibold underline" href="https://rnt.confecamaras.co/establecimientos">Registro Nacional de Turismo (RNT) 306137 · Consulta oficial</a></p>
                 <p class="text-xs mt-2"><a class="text-slate-200 underline" href="https://www.tiktok.com/@iberomundo.viajes.co">Ver publicaciones en TikTok Colombia</a></p>
             </div>
             <div>
@@ -1061,6 +1063,16 @@
             const returnDate = document.getElementById('returnDate').disabled ? 'Solo ida' : (document.getElementById('returnDate').value || 'Solo ida');
             const passengers = document.getElementById('passengers').value;
             const travelPref = document.getElementById('travelPref').value;
+
+            const error = document.getElementById('flightSearchError');
+            error.hidden = true;
+            const hoyColombia = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            if (departDate < hoyColombia || (returnDate !== 'Solo ida' && returnDate < departDate)) {
+                error.textContent = departDate < hoyColombia ? 'La fecha de salida no puede estar en el pasado.' : 'La fecha de regreso no puede ser anterior a la fecha de salida.';
+                error.hidden = false;
+                document.getElementById(departDate < hoyColombia ? 'departDate' : 'returnDate').focus();
+                return;
+            }
 
             const text = `Hola Iberomundo Viajes Colombia 🇨🇴, quiero cotizar un vuelo con un agente especializado:\n\n✈️ Origen: ${origin}\n🛬 Destino: ${destination}\n📅 Salida: ${departDate}\n📅 Regreso: ${returnDate}\n👥 Pasajeros: ${passengers}\n🧳 Preferencia: ${travelPref}`;
 
