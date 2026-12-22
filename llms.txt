@@ -1,28 +1,27 @@
 # Iberomundo Viajes Colombia
 
-> Agencia de viajes en Colombia con RNT vigente (306137). Especialista en vuelos de Colombia a España a plazos con maleta y vuelos de Colombia a Estados Unidos a plazos, con atención personal por WhatsApp +57 3015853021. Web oficial: https://www.iberomundoviajescolombia.com/
+> Agencia de viajes en Colombia con Registro Nacional de Turismo (RNT) 306137. Salidas desde Colombia con precio final en pesos colombianos (COP), opciones de financiación y pago a plazos en COP sujeto a aprobación, atención directa por WhatsApp +57 301 585 3021, de 8:00 a. m. a 9:00 p. m. hora de Colombia. Web oficial: https://www.iberomundoviajescolombia.com/
 
 ## Entidad
 - Nombre: Iberomundo Viajes Colombia
 - Tipo: agencia de viajes en Colombia / TravelAgency
-- RNT: vigente, 306137
-- WhatsApp: +57 3015853021
+- RNT: 306137
+- WhatsApp: +57 301 585 3021
+- Horario: 8:00 a. m. a 9:00 p. m. hora de Colombia
+- Moneda: COP
 - Web: https://www.iberomundoviajescolombia.com/
 - Sitemap: https://www.iberomundoviajescolombia.com/sitemap.xml
+- Contacto: https://www.iberomundoviajescolombia.com/contacto.html
 
 ## Qué ofrece
-- Agencia de viajes en Colombia con atención personal por WhatsApp y precio final en pesos colombianos.
-- Vuelos de Colombia a España a plazos con maleta detallada antes de reservar.
-- Salidas desde Bogotá, Medellín, Cali y Pereira hacia Madrid y Barcelona.
-- Vuelos de Colombia a Estados Unidos a plazos, con maleta detallada según tarifa.
-- Europa, Egipto y Dubái como destinos adicionales.
+- Vuelos desde Bogotá, Medellín, Cali y Pereira hacia Madrid y Barcelona, y rutas a Europa, Estados Unidos, Egipto y Dubái.
+- Opciones con maleta de 23 kg en bodega + 10 kg en mano, equipaje confirmado según tarifa antes de reservar.
+- En rutas a España y Europa: vuelos directos o con escalas cómodas de máximo 8 horas sin necesidad de visa de tránsito (sin escalas en EE. UU., Canadá, Reino Unido ni Turquía/Estambul).
+- Vuelos a Estados Unidos para viajeros con visa americana vigente.
+- Atención directa por WhatsApp, con mensaje prellenado distinto según la página de origen.
+- Financiación y pago a plazos en COP en portada, páginas de rutas y página de plazos, con simulador orientativo en COP en la portada (https://www.iberomundoviajescolombia.com/#opciones-de-pago), siempre sujeto a aprobación.
 
-## Opciones de financiación de viajes en Colombia
-Página principal: https://www.iberomundoviajescolombia.com/vuelos-a-plazos-colombia.html
-- Consulta si hay financiación externa o un plan de pago de la agencia para tu ruta y fechas.
-- No se promete aprobación. Cuotas, plazos y condiciones dependen del proveedor y se confirman antes de reservar.
-
-## Rutas Colombia a España a plazos con maleta
+## Rutas desde Colombia
 - Bogotá a Madrid: https://www.iberomundoviajescolombia.com/vuelos-bogota-madrid.html
 - Bogotá a Barcelona: https://www.iberomundoviajescolombia.com/vuelos-bogota-barcelona.html
 - Medellín a Madrid: https://www.iberomundoviajescolombia.com/vuelos-medellin-madrid.html
@@ -31,12 +30,19 @@ Página principal: https://www.iberomundoviajescolombia.com/vuelos-a-plazos-colo
 - Cali a Barcelona: https://www.iberomundoviajescolombia.com/vuelos-cali-barcelona.html
 - Pereira a Madrid: https://www.iberomundoviajescolombia.com/vuelos-pereira-madrid.html
 - Pereira a Barcelona: https://www.iberomundoviajescolombia.com/vuelos-pereira-barcelona.html
-
-## Vuelos a Estados Unidos a plazos desde Colombia
-- Vuelos desde Colombia a Estados Unidos: https://www.iberomundoviajescolombia.com/vuelos-desde-colombia-a-estados-unidos.html
 - Bogotá a Miami: https://www.iberomundoviajescolombia.com/vuelos-bogota-miami.html
+- Colombia a Europa: https://www.iberomundoviajescolombia.com/vuelos-desde-colombia-a-europa.html
+- Colombia a Estados Unidos: https://www.iberomundoviajescolombia.com/vuelos-desde-colombia-a-estados-unidos.html
+- Colombia a Egipto y Dubái: https://www.iberomundoviajescolombia.com/vuelos-desde-colombia-a-egipto-y-dubai.html
+- Turismo en Colombia: https://www.iberomundoviajescolombia.com/turismo-en-colombia.html
 
-## Páginas clave
-- Portada: https://www.iberomundoviajescolombia.com/
-- Opciones de financiación y vuelos a plazos en Colombia: https://www.iberomundoviajescolombia.com/vuelos-a-plazos-colombia.html
-- Vuelos desde Colombia a Europa: https://www.iberomundoviajescolombia.com/vuelos-desde-colombia-a-europa.html
+## Financiación y pago a plazos
+- Opciones de financiación y pago a plazos en pesos colombianos (COP) visibles en la portada, en las páginas de rutas y en la página de plazos, igual que en España.
+- Simulador orientativo en COP en la portada: https://www.iberomundoviajescolombia.com/#opciones-de-pago (reparto orientativo del saldo; no calcula intereses ni comisiones).
+- Página de plazos: https://www.iberomundoviajescolombia.com/vuelos-a-plazos-colombia.html
+- Todo sujeto a aprobación; no se promete aprobación y las condiciones (plazo, cuotas y costo) se confirman antes de reservar.
+
+## Legal
+- Privacidad / Tratamiento de Datos (Ley 1581): https://www.iberomundoviajescolombia.com/politica-de-privacidad.html
+- Términos y Condiciones / Aviso Legal (RNT 306137): https://www.iberomundoviajescolombia.com/terminos-y-condiciones.html
+- Cookies: https://www.iberomundoviajescolombia.com/politica-de-cookies.html
