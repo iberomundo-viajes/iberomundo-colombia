@@ -20,8 +20,8 @@ jobs:
           for path in sorted(glob.glob('*.html')):
               s = open(path, encoding='utf-8').read()
               orig = s
-              s = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=GTM-WX5QFRMK"></script>\s*<script>window\.dataLayer=window\.dataLayer\|\|\[\];function gtag\(\)\{dataLayer\.push\(arguments\)\}.*?gtag\(\'config\',\'GTM-WX5QFRMK\'\);</script>', '<script src="/assets/medicion.js"></script>', s, flags=re.S)
-              s = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('a\[href\*=[^<]*?click_whatsapp[^<]*?</script>", '', s, flags=re.S)
+              s = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=GTM-WX5QFRMK"></script>\s*<script>window\.dataLayer.*?gtag\(\'config\',\'GTM-WX5QFRMK\'\);</script>', '<script src="/assets/medicion.js"></script>', s, flags=re.S)
+              s = re.sub(r"<script>document\.addEventListener\('click'.*?click_whatsapp.*?</script>", '', s, flags=re.S)
               if s != orig:
                   open(path, 'w', encoding='utf-8').write(s)
                   changed.append(path)
