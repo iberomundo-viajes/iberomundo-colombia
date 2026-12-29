@@ -1,0 +1,37 @@
+name: Integrar medicion sin GTM
+on:
+  push:
+    branches: [medicion-sin-gtm-top10]
+    paths: ['.github/workflows/integrar-medicion.yml']
+permissions:
+  contents: write
+jobs:
+  integrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: medicion-sin-gtm-top10
+      - name: Sustituir snippet GTM por assets/medicion.js en todos los HTML
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          changed = []
+          for path in sorted(glob.glob('*.html')):
+              s = open(path, encoding='utf-8').read()
+              orig = s
+              s = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=GTM-WX5QFRMK"></script>\s*<script>window\.dataLayer=window\.dataLayer\|\|\[\];function gtag\(\)\{dataLayer\.push\(arguments\)\}.*?gtag\(\'config\',\'GTM-WX5QFRMK\'\);</script>', '<script src="/assets/medicion.js"></script>', s, flags=re.S)
+              s = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('a\[href\*=[^<]*?click_whatsapp[^<]*?</script>", '', s, flags=re.S)
+              if s != orig:
+                  open(path, 'w', encoding='utf-8').write(s)
+                  changed.append(path)
+          print('HTML integrados:', len(changed))
+          print('\n'.join(changed))
+          PY
+      - name: Commit en la rama del PR
+        run: |
+          git config user.name 'iberomundo-viajes'
+          git config user.email 'iajes.iberoavmericana.info@gmail.com'
+          git add '*.html'
+          git diff --cached --quiet || git commit -m 'Integrar medicion.js en HTML de la rama'
+          git push origin medicion-sin-gtm-top10
