@@ -1,0 +1,32 @@
+name: QA produccion 34
+on:
+  push:
+    branches: [qa-produccion-34]
+    paths: ['.github/workflows/qa-produccion.yml']
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar 34 URL produccion titulo H1 medicion
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, html
+          base='https://www.iberomundoviajescolombia.com'
+          sm=urllib.request.urlopen(base+'/sitemap.xml',timeout=30).read().decode()
+          urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          print('Sitemap',len(urls))
+          ok=0
+          for u in urls:
+              req=urllib.request.Request(u+'?interno=1',headers={'User-Agent':'QA-Iberomundo'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  s=r.read().decode('utf-8','ignore'); code=r.status
+              title=html.unescape(re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I).group(1).strip())
+              h1s=re.findall(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)
+              h1=html.unescape(re.sub(r'<[^>]+>',' ',h1s[0]).strip()) if h1s else 'SIN H1'
+              med='/assets/medicion.js' in s; gtm='GTM-WX5QFRMK' in s; wa='wa.me/573015853021' in s
+              print(code,u,'| TITLE:',title,'| H1x'+str(len(h1s))+':',h1,'| medicion',med,'GTM',gtm,'WA',wa)
+              assert code==200 and med and not gtm and wa and len(h1s)>=1
+              ok+=1
+          print('QA OK',ok,'/',len(urls))
+          assert ok==34
+          PY
