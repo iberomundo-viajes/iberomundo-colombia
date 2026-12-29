@@ -1,0 +1,36 @@
+name: QA exacto produccion
+on:
+  push:
+    branches: [qa-exacto]
+    paths: ['.github/workflows/qa-exacto.yml']
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conteos exactos titulos WA RNT sitemap
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, html, collections
+          base='https://www.iberomundoviajescolombia.com'
+          sm=urllib.request.urlopen(base+'/sitemap.xml',timeout=30).read().decode()
+          urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          print('SITEMAP_URLS',len(urls),'unicas',len(set(urls)))
+          tot=collections.Counter(); titles=[]
+          for u in urls:
+              req=urllib.request.Request(u+'?interno=1',headers={'User-Agent':'QA-Iberomundo'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  s=r.read().decode('utf-8','ignore'); code=r.status
+              title=html.unescape(re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I).group(1).strip())
+              titles.append(title)
+              h1=len(re.findall(r'<h1[ >]',s,re.I))
+              wa=len(re.findall(r'wa\.me/573015853021',s))
+              wa_text=len(re.findall(r'wa\.me/573015853021\?text=',s))
+              rnt=s.count('306137'); rnt_title='306137' in title
+              med=s.count('/assets/medicion.js'); gtm=s.count('GTM-WX5QFRMK')
+              cop=len(re.findall(r'\bCOP\b',s)); eur=s.count('€')
+              tot.update(codigo200=code==200,titulo=bool(title),titulo_rnt=rnt_title,h1=h1,wa=wa,wa_text=wa_text,rnt=rnt,medicion=med,gtm=gtm,cop=cop,eur=eur)
+              print(u,'|',code,'| WA',wa,'WAtext',wa_text,'| RNT',rnt,'RNTtitle',int(rnt_title),'| H1',h1,'| MED',med,'GTM',gtm,'|',title)
+          print('TOTALES',dict(tot))
+          print('TITULOS_UNICOS',len(set(titles)),'de',len(titles))
+          print('DUPLICADOS',[t for t,c in collections.Counter(titles).items() if c>1])
+          PY
